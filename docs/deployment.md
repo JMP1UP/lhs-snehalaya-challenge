@@ -92,3 +92,7 @@ Validation: 62 tests, full ESLint and production build passed before publication
 ## 7 December 2026 — Celebration release
 
 Production, read-only feature; no migration or live record changes. Prior source revision 647ba75 is the rollback baseline. New public celebration-summary returns only three numeric aggregates. Named celebration endpoint verifies school authentication and active staff/admin access before reading books; private/no-store responses. Existing authentication is unchanged. Independent access/calculation review found no blocker; 67 unit/API tests, full lint, scoped lint and build pass. Fictional browser checks cover 320/375/768/1440px and automated WCAG AA checks; no real staff sign-in has been exercised for this new page.
+
+### Celebration visual/access correction — 7 December 2026
+
+Previous source 80fd778. UI-only production release; no API, permission or record changes. Compact SchoolAccess is used only in celebration; it avoids the oversized below-fold sign-in card and automatic top jump. Panel opening scrolls/focuses the relevant region. Staff sign-in, pupil denial/account-switch and failed award request/retry tested with mocked browser identity; anonymous live prompt checked after deployment. No actual new Microsoft sign-in claimed. Graphic design uses SVG scaled by existing tower estimate, not a measured edition thickness. Mobile/desktop visual checks and WCAG scans passed; 67 tests, lint and production build passed. Independent compact-auth review correction (missing denied-state sign-out) verified.

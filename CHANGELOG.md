@@ -118,3 +118,7 @@ All notable changes to LHS Snehalaya Challenge are recorded here.
 ## 7 December 2026 — Reading celebration
 
 Added #/celebration: public page/book/reader totals and illustrative shared tower; private staff/admin award leaders for student/staff pages, completed books and distinct logging days. Ties retained, active roster only; house participation requires a complete roster. No inferred genre/family awards.
+
+### Celebration polish and award access
+
+Illustrated page-scaled tower beside the reached landmark, confetti/ribbon and bright stat tiles. Awards now open into a compact, visible staff sign-in area; successful sign-in stays at the awards, and denied users can switch accounts.

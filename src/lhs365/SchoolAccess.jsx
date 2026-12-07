@@ -11,7 +11,7 @@ function SchoolLoginArt({openDay=false}) {
   </div>;
   return <div className="school-login-art" aria-hidden="true"><span>ONE SCHOOL</span><i>TURN THE PAGE</i><i>READ TOGETHER</i><i>REACH HIGHER</i><b>✦</b></div>;
 }
-export default function SchoolAccess({ children, admin = false, staff = false, area = "reading" }) {
+export default function SchoolAccess({ children, admin = false, staff = false, area = "reading", compact = false }) {
   const openDay=area==="open-day";
   const [client,setClient] = useState(null);
   const [account,setAccount] = useState(null);
@@ -46,9 +46,13 @@ export default function SchoolAccess({ children, admin = false, staff = false, a
   const allowed=account && (!admin || account.me.isAdmin) && (!staff || account.me.isAdmin || account.me.canViewForms);
   const pilotDenied=area==="reading" && error==="The book challenge is open to staff testers only for now.";
   useEffect(() => {
-    if (allowed && !wasAllowed.current) window.scrollTo(0,0);
+    if (allowed && !wasAllowed.current && !compact) window.scrollTo(0,0);
     wasAllowed.current=Boolean(allowed);
-  },[allowed]);
+  },[allowed,compact]);
+  if(compact)return <div className="compact-school-access">
+    {error&&<p role="alert">{error} <button className="button primary" onClick={()=>{setBusy(true);setRetry(n=>n+1);}}>Check access again</button></p>}
+    {busy?<p role="status">Checking staff access…</p>:allowed?<><div className="compact-school-session"><p>Staff view{account.me.person?.name?` · ${account.me.person.name}`:""}</p><button className="text-link" onClick={async()=>{setAccount(null);try{await client.signOut();}catch{setError("Sign-out failed. Close this tab to end this session.");}}}>Sign out</button></div>{children(account)}</>:account?<><p>These named awards are for staff. Your school account does not have staff access.</p><button className="button primary" onClick={async()=>{setAccount(null);try{await client.signOut();}catch{setError("Sign-out failed. Close this tab to end this session.");}}}>Use another school account</button></>:<><h3>Sign in to reveal the reading stars</h3><p>Use your school Microsoft account. Names are visible only to staff.</p>{client&&<button className="button primary" disabled={busy} onClick={signIn}>Continue with Microsoft <span aria-hidden="true">→</span></button>}</>}
+  </div>;
   return <>
     {account && <div className="school-session">
       <span>{account.me.person?.name ? `Signed in as ${account.me.person.name}` : "Signed in with Microsoft"}</span>
