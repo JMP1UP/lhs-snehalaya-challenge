@@ -105,3 +105,6 @@ Production UI release; rollback source 568e064. Uses the existing public celebra
 
 ### Teacher/admin dashboard design — 7 December 2026
 Production presentation-only release; rollback source aba1234. No API, access, calculation, import or export logic changed. School summary markup is now grouped into three tiles. Horizontal report tables are keyboard focusable. Fictional admin/teacher browser checks at four widths covered filters, search, layout and accessibility; all 67 unit/API tests, lint and build passed. No real roster imports or school data writes were used during verification.
+
+### Final cross-page mobile polish — 7 December 2026
+Production CSS-only release; rollback source 5e10b0f. Cross-page verification covered 320, 375, 768 and 1440px browser viewports, fictional reading/teacher/admin workflows, mocked celebration authorisation/failure cases and live anonymous API protection. Minimum mobile navigation target height is now 44px; celebration CTA uses the shared purple. All 67 tests, lint, build and relevant Axe checks passed. No data mutations or access changes. Physical devices and a fresh real Microsoft login were not exercised.

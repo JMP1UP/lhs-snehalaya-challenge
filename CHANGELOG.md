@@ -140,3 +140,9 @@ Illustrated page-scaled tower beside the reached landmark, confetti/ribbon and b
 - Split the school student summary into three clearly labelled tiles, preserving the existing calculations and role boundaries.
 - Added keyboard focus to horizontally scrollable report tables and visible focus styling.
 - Verified both fictional dashboard roles at 320, 375, 768 and 1440px with Axe; exercised reader/house filtering and no-match search. Full lint, 67 tests and build passed. No school records changed.
+
+## Final cross-page mobile check — 7 December 2026
+- Checked challenges, reading, celebration, teacher and admin views at 320/375/768/1440px, with no horizontal page overflow and passing Axe checks.
+- Confirmed book add/update/finish, family switching, navigation, About dialog, award access/error states, dashboard filters and search using fictional local data or mocked identities. Live public totals and signed-out protection were checked without changing school records.
+- Standardised mobile navigation to a minimum 44px height and matched the celebration CTA to the purple reading/challenges actions.
+- All 67 tests, lint and build passed. Signed-in workflows were not a real Microsoft account login or physical-device test.

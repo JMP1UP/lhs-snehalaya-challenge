@@ -533,3 +533,8 @@
   .home-live-stack {left:20px;right:130px;}
   .past-adventure {padding:24px 20px;}
 }
+
+/* Consistent touch targets in the shared mobile navigation. */
+@media(max-width:760px) {
+  .lhs365 .site-header nav a { min-height:44px; align-content:center; }
+}
