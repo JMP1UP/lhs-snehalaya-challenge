@@ -7,6 +7,9 @@ import StepsArchive from "./StepsArchive";
 import OpenDayThanks from "./OpenDayThanks";
 import "./lhs365.css";
 import "./challenge-brand.css";
+import "./challenges-page.css";
+import CelebrationArt from "./CelebrationArt";
+import { formatHeight, PAGE_HEIGHT_MM } from "./tower.mjs";
 
 
 function currentRoute() {
@@ -15,13 +18,22 @@ function currentRoute() {
 
 function Home() {
   const aboutDialog = useRef(null);
+  const [summary, setSummary] = useState(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/reading?resource=celebration-summary", { signal: controller.signal, cache: "no-store" })
+      .then(response => response.ok ? response.json() : Promise.reject())
+      .then(value => { if ([value.pages, value.finished, value.participants].every(n => Number.isSafeInteger(n) && n >= 0)) setSummary(value); })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
 
   return (
     <div className="challenge-home">
       <section className="adventure-intro">
         <span className="adventure-tag">LEICESTER HIGH · LHS 365 · TOGETHER FOR SNEHALAYA</span>
-        <h1>Small actions.<br />One <span>remarkable</span> community.</h1>
-        <p>Whole-school challenges for learning, wellbeing and service.</p>
+        <h1>Small actions.<br /><span>Big adventures.</span></h1>
+        <p>Read, share, explore. A little every day, together.</p>
         <button className="about-365-trigger" type="button" onClick={() => aboutDialog.current?.showModal()}>
           What is LHS 365?
         </button>
@@ -39,29 +51,20 @@ function Home() {
           <button className="dialog-done" value="close">Got it</button>
         </form>
       </dialog>
-      <section className="cookbook-feature" aria-labelledby="cookbook-feature-title">
-        <div className="cookbook-feature-copy">
-          <span className="cookbook-kicker">NEW COMMUNITY PROJECT · LHS + SNEHALAYA</span>
-          <h2 id="cookbook-feature-title">At Our <span>Table</span></h2>
-          <p>Family favourites, treasured recipes and something good to share.</p>
-          <a className="cookbook-cta" href="https://table.365.25thirty.school">
-            Open the cookbook <span aria-hidden="true">➜</span>
-          </a>
-          <small>Free to explore · £10 donations support Snehalaya’s new kitchen and bakery</small>
-        </div>
-        <a className="cookbook-feature-image" href="https://table.365.25thirty.school" aria-label="Open At Our Table community cookbook">
-          <img src="/at-our-table-family.webp" alt="An illustrative gathering of people preparing and sharing food at a table" />
-          <span>Many cultures.<br />One community.</span>
-        </a>
-      </section>
       <section className="reading-feature reading-feature--open" aria-labelledby="reading-feature-title">
         <div className="reading-feature-copy">
           <span className="challenge-badge">AUTUMN 2026 · NOW OPEN</span>
           <h2 id="reading-feature-title">Read. Stack.<br /><em>Reach higher.</em></h2>
-          <p>Every finished book adds to our whole-school tower.</p>
-          <a className="challenge-cta" href="#/reading">Start the book challenge <span aria-hidden="true">➜</span></a>
+          <p>Every page adds to our whole-school tower.</p>
+          <a className="challenge-cta" href="#/reading">Log a book <span aria-hidden="true">➜</span></a>
+          <a className="home-celebrate-link" href="#/celebration">Meet our reading stars <span aria-hidden="true">↗</span></a>
         </div>
-        <div className="home-book-art" role="img" aria-label="A playful stack of books celebrates the open reading challenge.">
+        {summary ? <div className="home-tower-scene">
+          <span className="home-tower-sticker">LOOK WHAT WE’RE BUILDING</span>
+          <strong className="home-tower-height">{formatHeight(summary.pages * PAGE_HEIGHT_MM)} <small>together</small></strong>
+          <CelebrationArt pages={summary.pages}/>
+          <p>{summary.pages.toLocaleString()} pages · {summary.finished.toLocaleString()} books finished</p>
+        </div> : <div className="home-book-art" role="img" aria-label="A playful stack of books celebrates the open reading challenge.">
           <span className="book-art-sticker">LET'S<br />READ</span>
           <span className="art-twinkle">✦</span>
           <span className="tower-now-label">HOW HIGH CAN WE GO?</span>
@@ -71,7 +74,22 @@ function Home() {
             <i>READ TOGETHER</i>
           </div>
           <div className="book-art-ground" />
+        </div>}
+      </section>
+      <section className="cookbook-feature" aria-labelledby="cookbook-feature-title">
+        <div className="cookbook-feature-copy">
+          <span className="cookbook-kicker">NEW COMMUNITY PROJECT · LHS + SNEHALAYA</span>
+          <h2 id="cookbook-feature-title">At Our <span>Table</span></h2>
+          <p>Family favourites, treasured recipes and something good to share.</p>
+          <a className="cookbook-cta" href="https://table.365.25thirty.school">
+            Open the cookbook <span aria-hidden="true">➜</span>
+          </a>
+          <small>Free to explore · Optional donations support Snehalaya’s new kitchen and bakery</small>
         </div>
+        <a className="cookbook-feature-image" href="https://table.365.25thirty.school" aria-label="Open At Our Table community cookbook">
+          <img src="/at-our-table-family.webp" alt="An illustrative gathering of people preparing and sharing food at a table" />
+          <span>Many cultures.<br />One community.</span>
+        </a>
       </section>
       <section className="past-adventure" aria-labelledby="past-adventure-title">
         <div className="past-success-copy">

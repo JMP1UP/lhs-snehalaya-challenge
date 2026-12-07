@@ -1,0 +1,50 @@
+/* Shared celebration palette, scoped to the challenge collection. */
+.lhs365 .challenge-home { --comic-ink: #14194c; --comic-blue: #7cdbed; --comic-yellow: #ffdf4f; }
+.lhs365 .challenge-home .adventure-intro { padding: 32px 40px; margin-bottom: 28px; background: #fff3a5; }
+.lhs365 .challenge-home .adventure-intro h1 { font-size: clamp(44px,6.5vw,76px); max-width: 800px; }
+.lhs365 .challenge-home .adventure-intro h1 > span { color: #722080; }
+.lhs365 .challenge-home .adventure-intro p { color: #14194c; }
+.lhs365 .challenge-home .adventure-intro::before { background-color: #ff92ab; }
+.lhs365 .challenge-home .about-365-trigger { margin-top: 18px; background: #fffdf7; }
+.lhs365 .challenge-home .reading-feature { margin-bottom: 28px; grid-template-columns: 1fr 1fr; border-color: #14194c; box-shadow: 8px 8px 0 #14194c; }
+.lhs365 .challenge-home .reading-feature-copy { padding: 32px; align-self: center; }
+.lhs365 .challenge-home .reading-feature h2 { font-size: clamp(36px,4.5vw,58px); }
+.lhs365 .challenge-home .reading-feature h2 em { color: #722080; font-style: normal; }
+.lhs365 .challenge-home .challenge-badge { background: #ffdf4f; color: #14194c; }
+.lhs365 .challenge-home .challenge-cta { background: #722080; border-color: #14194c; }
+.lhs365 .challenge-home .challenge-cta:hover { background: #571762; }
+.lhs365 .challenge-home .home-celebrate-link { display: flex; align-items: center; gap: 12px; width: fit-content; margin-top: 22px; color: #14194c; font-weight: 850; text-underline-offset: 4px; }
+.lhs365 .challenge-home .home-tower-scene { min-width: 0; padding: 24px 20px 18px; border-left: 3px solid #14194c; background: #7cdbed; }
+.lhs365 .challenge-home .home-tower-sticker { display: inline-block; padding: 6px 8px; background: #ffdf4f; color: #14194c; border: 2px solid #14194c; box-shadow: 3px 3px 0 #14194c; transform: rotate(-2deg); font-size: 10px; font-weight: 900; letter-spacing: .08em; }
+.lhs365 .challenge-home .home-tower-height { display: block; margin-top: 16px; font-size: clamp(32px,4vw,48px); line-height: 1; color: #14194c; }
+.lhs365 .challenge-home .home-tower-height small { font-size: 16px; }
+.lhs365 .challenge-home .celebration-scene { margin: 0; }
+.lhs365 .challenge-home .celebration-scene svg { display: block; width: 100%; height: auto; }
+.lhs365 .challenge-home .celebration-scene figcaption { padding: 9px 12px; border: 2px solid #14194c; background: #14194c; color: #fffdf7; font-size: 13px; font-weight: 800; }
+.lhs365 .challenge-home .home-tower-scene > p { margin: 12px 0 0; color: #14194c; font-size: 12px; font-weight: 800; }
+.lhs365 .challenge-home .home-book-art { background-color: #7cdbed; }
+.lhs365 .challenge-home .home-live-stack i:first-child { background: #ff92ab; color: #14194c; }
+.lhs365 .challenge-home .cookbook-feature { min-height: 360px; margin-bottom: 28px; background: #ffdde5; border-color: #14194c; box-shadow: 8px 8px 0 #14194c; }
+.lhs365 .challenge-home .cookbook-feature-copy { padding: 32px; }
+.lhs365 .challenge-home .cookbook-feature h2 { font-size: clamp(44px,5vw,64px); }
+.lhs365 .challenge-home .cookbook-feature-image { min-height: 360px; }
+.lhs365 .challenge-home .cookbook-cta { border-radius: 4px; background: #722080; }
+.lhs365 .challenge-home .past-adventure { background: #71e0c3; border-color: #14194c; box-shadow: 8px 8px 0 #14194c; }
+.lhs365 .challenge-home .past-success-copy > a { background: #fffdf7; }
+.lhs365 .challenge-home .past-success-stats > div:nth-child(3) { background: #ff92ab; }
+.lhs365 .challenge-home .past-success-stats > div:nth-child(4) { background: #fffdf7; }
+@media (max-width: 760px) {
+  .lhs365 .challenge-home .adventure-intro { padding: 26px 22px; }
+  .lhs365 .challenge-home .reading-feature { grid-template-columns: 1fr; }
+  .lhs365 .challenge-home .reading-feature-copy, .lhs365 .challenge-home .cookbook-feature-copy { padding: 26px 22px; }
+  .lhs365 .challenge-home .home-tower-scene { border-left: 0; border-top: 3px solid #14194c; padding: 20px 16px; }
+  .lhs365 .challenge-home .cookbook-feature-image { min-height: 260px; }
+  .lhs365 .challenge-home .past-adventure { padding: 24px 18px; }
+}
+
+.lhs365 .challenge-home .home-tower-height small { color: #14194c; }
+.lhs365 .challenge-home .celebration-scene figcaption { position: static; transform: none; margin: 4px 0 0; }
+@media (max-width: 760px) {
+  .lhs365 .challenge-home .home-spark, .lhs365 .challenge-home .cookbook-feature-copy::after { display: none; }
+  .lhs365 .challenge-home .adventure-intro::before { right: -210px; }
+}

@@ -128,3 +128,9 @@ Illustrated page-scaled tower beside the reached landmark, confetti/ribbon and b
 - Gave logging more desktop width; on mobile, logging precedes the totals and tower. Add a book focuses the title field.
 - Preserved book search, page calculations, family switching, authentication and storage behaviour.
 - Verified add/update/finish and landmark selection at 320, 375, 768 and 1440px with fictional local data; checked signed-in family/summary layouts using a mocked account. Axe accessibility checks passed. Full lint, 67 tests and production build passed.
+
+## Challenge collection refresh — 7 December 2026
+- Matched the celebration and reading pages with aqua, pink, yellow and mint cards, purple actions and bold navy outlines.
+- Reading now leads the collection with Log a book, a celebration link and the shared tower illustration using the existing public aggregate endpoint. Failed or unavailable totals retain the decorative book artwork without invented numbers.
+- Kept the cookbook and completed Steps journey easy to find; clarified that donations are optional.
+- Verified navigation, the About dialog, responsive layouts and accessibility at 320, 375, 768 and 1440px, plus summary failure. Full lint, 67 tests and build passed.

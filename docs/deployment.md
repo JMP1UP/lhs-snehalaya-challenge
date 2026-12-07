@@ -99,3 +99,6 @@ Previous source 80fd778. UI-only production release; no API, permission or recor
 
 ### Reading design refresh — 7 December 2026
 Production release, UI only. Rollback source: dbea010. No migrations, permission changes or live record writes. Logging retains its existing repository and API contracts. The new page styles are scoped to the reading page. Local browser checks covered adding, updating and finishing fictional books, title focus, landmark selection and mobile overflow/accessibility; signed-in family views used a mock account rather than a real Microsoft session. Full lint, 67 tests and build passed. Production deployment uses the existing Vercel project and environment.
+
+### Challenge collection design — 7 December 2026
+Production UI release; rollback source 568e064. Uses the existing public celebration-summary endpoint for aggregate pages and finished books; no new personal data, permissions, mutations or migration. Reading remains accessible if the summary request fails. Four-width browser layout/accessibility and navigation checks passed, including the summary failure fallback. Full lint, 67 tests and build passed.
