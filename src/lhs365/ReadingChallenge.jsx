@@ -10,6 +10,7 @@ import {
   updateBook,
 } from "./reading.mjs";
 import BookTower from "./BookTower";
+import "./reading-page.css";
 import { searchBooks } from "./catalogue.mjs";
 import { formatHeight, PAGE_HEIGHT_MM } from "./tower.mjs";
 
@@ -222,20 +223,13 @@ export default function ReadingChallenge({ repository, community=null }) {
   }
 
   return (
-    <>
+    <div className="reading-page">
       <section className="reading-heading">
         <div className="eyebrow">LHS 365 · Autumn 2026</div>
         <h1>Read. Stack. <em>Reach higher.</em></h1>
+        <a className="reading-celebrate-link" href="#/celebration">Look what we’re building <span aria-hidden="true">↗</span></a>
       </section>
       {!repository && <div className="preview-note">Preview · Fictional data stays in this tab</div>}
-      {repository&&<section className="progress-overview" aria-labelledby="progress-overview-title">
-        <span className="eyebrow" id="progress-overview-title">WHERE WE ARE NOW</span>
-        <div className="progress-levels">
-          <article><span>You</span><strong>{personalStats.pages.toLocaleString()} pages</strong><small>{booksLabel(personalStats.finished)}</small></article>
-          {family&&<article><span>Your family</span><strong>{familyStats.pages.toLocaleString()} pages</strong><small>{booksLabel(familyStats.finished)}</small></article>}
-          <article className="school-progress"><span>Whole school</span>{community?<><strong>{formatHeight(community.pages*PAGE_HEIGHT_MM)} high</strong><small>{community.pages.toLocaleString()} pages · {booksLabel(community.finished)}</small></>:<><strong>Building…</strong><small>Community tower</small></>}</article>
-        </div>
-      </section>}
       {repository&&<section className="family-reading" aria-label="Choose reader">
         <div className="reader-switch">
           <button type="button" aria-pressed={reader==="me"} onClick={()=>setReader("me")}>Me</button>
@@ -261,11 +255,12 @@ export default function ReadingChallenge({ repository, community=null }) {
               onClick={() => {
                 setAdding(true);
                 setNotice("");
+                requestAnimationFrame(() => document.getElementById("book-title")?.focus());
               }}
               aria-expanded={adding}
               aria-controls="add-book"
             >
-              + Log a book
+              + Add a book
             </button>
           </div>
           {notice && (
@@ -480,6 +475,15 @@ export default function ReadingChallenge({ repository, community=null }) {
         </section>
       </div>
         <div className="reading-mission-column">
+      {repository&&<section className="progress-overview" aria-labelledby="progress-overview-title">
+        <span className="eyebrow" id="progress-overview-title">WHERE WE ARE NOW</span>
+        <div className="progress-levels">
+          <article><span>You</span><strong>{personalStats.pages.toLocaleString()} pages</strong><small>{booksLabel(personalStats.finished)}</small></article>
+          {family&&<article><span>Your family</span><strong>{familyStats.pages.toLocaleString()} pages</strong><small>{booksLabel(familyStats.finished)}</small></article>}
+          <article className="school-progress"><span>Whole school</span>{community?<><strong>{formatHeight(community.pages*PAGE_HEIGHT_MM)} high</strong><small>{community.pages.toLocaleString()} pages · {booksLabel(community.finished)}</small></>:<><strong>Building…</strong><small>Community tower</small></>}</article>
+        </div>
+      </section>}
+
       <BookTower pages={stats.pages} books={visibleBooks} preview={!repository} />
       <section className="reading-stats" aria-label="Your reading progress">
         {[
@@ -495,6 +499,6 @@ export default function ReadingChallenge({ repository, community=null }) {
       </section>
         </div>
       </div>
-    </>
+    </div>
   );
 }

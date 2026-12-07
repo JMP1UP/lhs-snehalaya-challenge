@@ -122,3 +122,9 @@ Added #/celebration: public page/book/reader totals and illustrative shared towe
 ### Celebration polish and award access
 
 Illustrated page-scaled tower beside the reached landmark, confetti/ribbon and bright stat tiles. Awards now open into a compact, visible staff sign-in area; successful sign-in stays at the awards, and denied users can switch accounts.
+
+## Reading page visual refresh — 7 December 2026
+- Brought the celebration palette into the reading desk: aqua illustrated tower, colourful progress tiles and a prominent purple Add a book action.
+- Gave logging more desktop width; on mobile, logging precedes the totals and tower. Add a book focuses the title field.
+- Preserved book search, page calculations, family switching, authentication and storage behaviour.
+- Verified add/update/finish and landmark selection at 320, 375, 768 and 1440px with fictional local data; checked signed-in family/summary layouts using a mocked account. Axe accessibility checks passed. Full lint, 67 tests and production build passed.
