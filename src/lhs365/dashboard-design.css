@@ -1,0 +1,80 @@
+/* Colour marks the overview and rankings; working tables stay quiet. */
+.lhs365 .reading-admin { color: #14194c; }
+.lhs365 .reading-admin .admin-heading { padding: 24px 28px; border: 3px solid #14194c; border-radius: 10px; background: #fff3a5; box-shadow: 6px 6px 0 #14194c; }
+.lhs365 .reading-admin .admin-heading h1 { font-family: Inter, 'Segoe UI', sans-serif; font-size: clamp(30px,4.8vw,54px); font-weight: 900; line-height: 1.05; letter-spacing: -.05em; }
+.lhs365 .reading-admin .admin-heading em { color: #722080; font-style: normal; font-weight: 900; }
+.lhs365 .reading-admin .admin-heading .eyebrow { font-weight: 850; letter-spacing: .12em; font-size: 11px; }
+.lhs365 .reading-admin .admin-notice { margin: 20px 0; padding: 10px 14px; border: 1px solid #c8c9d5; border-left: 5px solid #722080; background: #fffdf7; box-shadow: none; font-size: 13px; }
+.lhs365 .reading-admin .admin-celebration { background: #7cdbed; margin: 22px 0; padding: 26px; box-shadow: 6px 6px 0 #14194c; }
+.lhs365 .reading-admin .admin-celebration::before { background: #fff3a5; }
+.lhs365 .reading-admin .admin-celebration h2 { font-size: clamp(30px,4.5vw,54px); }
+.lhs365 .reading-admin .admin-celebration h2 em { color: #14194c; }
+.lhs365 .reading-admin .admin-book-stack { min-height: 170px; }
+.lhs365 .reading-admin .admin-book-stack i:nth-child(3) { background: #ff92ab; color: #14194c; }
+.lhs365 .reading-admin .admin-filters { gap: 16px; padding: 18px; border: 2px solid #14194c; border-radius: 8px; background: #fffdf7; }
+.lhs365 .reading-admin .admin-filters label { font-size: 13px; font-weight: 800; }
+.lhs365 .reading-admin .admin-filters select { margin-top: 7px; font-size: 15px; font-weight: 500; min-height: 44px; }
+.lhs365 .reading-admin .admin-totals { gap: 12px; }
+.lhs365 .reading-admin .admin-totals div { padding: 18px 14px; background: #7cdbed; border-color: #14194c; }
+.lhs365 .reading-admin .admin-totals div:nth-child(2) { background: #ff92ab; }
+.lhs365 .reading-admin .admin-totals div:nth-child(3) { background: #ffdf4f; }
+.lhs365 .reading-admin .admin-totals div:nth-child(4) { background: #71e0c3; }
+.lhs365 .reading-admin .admin-totals strong { font-size: clamp(23px,3vw,34px); font-variant-numeric: tabular-nums; letter-spacing: -.04em; line-height: 1.2; }
+.lhs365 .reading-admin .admin-totals span { display: block; margin-top: 6px; color: #14194c; font-size: 13px; }
+.lhs365 .reading-admin .admin-card { padding: 22px; border: 2px solid #14194c; border-radius: 9px; background: #fffdf7; }
+.lhs365 .reading-admin .admin-card h2 { font-family: Inter, 'Segoe UI', sans-serif; font-weight: 850; }
+.lhs365 .reading-admin .form-board { background: #fffdf7 !important; }
+.lhs365 .reading-admin .school-form-summary { width: 100%; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.lhs365 .reading-admin .school-form-summary > div { padding: 16px; border: 2px solid #14194c; border-radius: 7px; background: #7cdbed; box-shadow: 3px 3px 0 #14194c; }
+.lhs365 .reading-admin .school-form-summary > div:nth-child(2) { background: #ffdf4f; }
+.lhs365 .reading-admin .school-form-summary > div:nth-child(3) { background: #71e0c3; }
+.lhs365 .reading-admin .school-form-summary strong { display: block; font-size: clamp(24px,3vw,36px); line-height: 1.1; letter-spacing: -.04em; }
+.lhs365 .reading-admin .school-form-summary span { display: block; margin-top: 8px; font-size: 12px; color: #14194c; }
+.lhs365 .reading-admin .form-card { min-width: 0; border-radius: 7px; border-color: #c8c9d5; border-top: 5px solid #7cdbed; background: white; }
+.lhs365 .reading-admin .form-card.own-form { border-color: #14194c; background: #d5f7ef; box-shadow: 3px 3px 0 #14194c; }
+.lhs365 .reading-admin .form-card:first-child { border-top-color: #722080; }
+.lhs365 .reading-admin .form-rank { background: #ffdf4f; color: #14194c; border-radius: 50%; }
+.lhs365 .reading-admin .form-card:first-child .form-rank { background: #722080; color: white; }
+.lhs365 .reading-admin .form-card h3 small { color: #14194c; }
+.lhs365 .reading-admin .admin-champion { background: #14194c; box-shadow: 5px 5px 0 #ff92ab; }
+.lhs365 .reading-admin .admin-rankings .admin-card { border-top: 7px solid #7cdbed; }
+.lhs365 .reading-admin .admin-rankings .admin-card:nth-child(2) { border-top-color: #ff92ab; }
+.lhs365 .reading-admin table { font-size: 14px; }
+.lhs365 .reading-admin thead th { background: #eef0f6; color: #14194c; font-size: 12px; }
+.lhs365 .reading-admin th, .lhs365 .reading-admin td { padding: 12px 10px; border-bottom-color: #d9dce7; font-variant-numeric: tabular-nums; }
+.lhs365 .reading-admin tbody tr:nth-child(even) { background: #f6f8fc; }
+.lhs365 .reading-admin tbody tr:hover { background: #edf8f5; }
+.lhs365 .reading-admin th small { color: #505575; margin-top: 4px; }
+.lhs365 .reading-admin .house-card { border: 2px solid #14194c; background: #ffdf4f; }
+.lhs365 .reading-admin .house-card:nth-child(2) { background: #ff92ab; }
+.lhs365 .reading-admin .house-card:nth-child(3) { background: #7cdbed; }
+.lhs365 .reading-admin .house-position { background: #fffdf7; color: #14194c; border: 2px solid #14194c; }
+.lhs365 .reading-admin .house-card:first-child .house-position { background: #722080; color: white; }
+.lhs365 .reading-admin .house-page-total span, .lhs365 .reading-admin .house-participation, .lhs365 .reading-admin .house-participation strong { color: #14194c; }
+.lhs365 .reading-admin .house-card progress { height: 8px; }
+.lhs365 .reading-admin .button.primary { border: 2px solid #14194c; background: #722080; color: white; box-shadow: 3px 3px 0 #14194c; border-radius: 4px; }
+.lhs365 .reading-admin .button.primary:hover { background: #571762; }
+.lhs365 .reading-admin .button.secondary { border: 2px solid #14194c; background: white; color: #14194c; border-radius: 4px; }
+.lhs365 .reading-admin .roster-manager { background: #d5f7ef !important; box-shadow: 3px 3px 0 #14194c; }
+.lhs365 .reading-admin .roster-reconciliation .eyebrow { background: #722080; }
+.lhs365 .reading-admin input[type=search] { border: 2px solid #14194c; border-radius: 4px; min-height: 44px; }
+.lhs365 .reading-admin :is(button,a,input,select,textarea,summary):focus-visible { outline: 3px solid #722080; outline-offset: 3px; }
+@media(max-width:700px) {
+  .lhs365 .reading-admin .admin-heading { padding: 20px 16px; }
+  .lhs365 .reading-admin .admin-card { padding: 16px; }
+  .lhs365 .reading-admin .school-form-summary { gap: 8px; }
+  .lhs365 .reading-admin .school-form-summary > div { padding: 12px 9px; }
+  .lhs365 .reading-admin .admin-totals { gap: 10px; }
+  .lhs365 .reading-admin .admin-totals div { padding: 14px 10px; }
+  .lhs365 .reading-admin .admin-celebration { padding: 22px 16px; }
+}
+@media(max-width:450px) {
+  .lhs365 .reading-admin .school-form-summary { grid-template-columns: 1fr 1fr; }
+  .lhs365 .reading-admin .school-form-summary > div:first-child { grid-column: 1/-1; }
+  .lhs365 .reading-admin .admin-card .section-heading { align-items: flex-start; }
+}
+
+.lhs365 .reading-admin .admin-table-scroll:focus-visible { outline: 3px solid #722080; outline-offset: 3px; }
+.lhs365 .reading-admin header.admin-heading em { color: #722080; font-weight: 900; }
+.lhs365 .reading-admin .admin-champion h2 { font-size: 25px; line-height: 1.2; }
+.lhs365 .reading-admin .admin-table-scroll { scrollbar-color: #722080 #eef0f6; }

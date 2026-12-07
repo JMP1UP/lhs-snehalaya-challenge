@@ -102,3 +102,6 @@ Production release, UI only. Rollback source: dbea010. No migrations, permission
 
 ### Challenge collection design — 7 December 2026
 Production UI release; rollback source 568e064. Uses the existing public celebration-summary endpoint for aggregate pages and finished books; no new personal data, permissions, mutations or migration. Reading remains accessible if the summary request fails. Four-width browser layout/accessibility and navigation checks passed, including the summary failure fallback. Full lint, 67 tests and build passed.
+
+### Teacher/admin dashboard design — 7 December 2026
+Production presentation-only release; rollback source aba1234. No API, access, calculation, import or export logic changed. School summary markup is now grouped into three tiles. Horizontal report tables are keyboard focusable. Fictional admin/teacher browser checks at four widths covered filters, search, layout and accessibility; all 67 unit/API tests, lint and build passed. No real roster imports or school data writes were used during verification.

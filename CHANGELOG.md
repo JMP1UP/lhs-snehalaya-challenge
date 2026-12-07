@@ -134,3 +134,9 @@ Illustrated page-scaled tower beside the reached landmark, confetti/ribbon and b
 - Reading now leads the collection with Log a book, a celebration link and the shared tower illustration using the existing public aggregate endpoint. Failed or unavailable totals retain the decorative book artwork without invented numbers.
 - Kept the cookbook and completed Steps journey easy to find; clarified that donations are optional.
 - Verified navigation, the About dialog, responsive layouts and accessibility at 320, 375, 768 and 1440px, plus summary failure. Full lint, 67 tests and build passed.
+
+## Teacher and admin dashboard refresh — 7 December 2026
+- Applied the shared celebration palette to dashboard headings, summary tiles, form ranks and house cards; retained restrained striped tables for readable records.
+- Split the school student summary into three clearly labelled tiles, preserving the existing calculations and role boundaries.
+- Added keyboard focus to horizontally scrollable report tables and visible focus styling.
+- Verified both fictional dashboard roles at 320, 375, 768 and 1440px with Axe; exercised reader/house filtering and no-match search. Full lint, 67 tests and build passed. No school records changed.
