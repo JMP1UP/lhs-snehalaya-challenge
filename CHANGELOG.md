@@ -114,3 +114,7 @@ All notable changes to LHS Snehalaya Challenge are recorded here.
 - Aligned product design documentation (`docs/design.md`) to **25Thirty Learning** standards.
 - Updated main user flows (`docs/user-flows.md`) for student challenge logging and house leaderboard monitoring.
 - Updated task priorities in `TASKS.md`.
+
+## 7 December 2026 — Reading celebration
+
+Added #/celebration: public page/book/reader totals and illustrative shared tower; private staff/admin award leaders for student/staff pages, completed books and distinct logging days. Ties retained, active roster only; house participation requires a complete roster. No inferred genre/family awards.

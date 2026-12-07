@@ -180,3 +180,12 @@ test('siblings share one private family bookshelf and can log for the same reade
  assert.equal((await sibling.call({action:'progress',id:partial.data.id,page:100})).data.logs.reduce((sum,log)=>sum+log.pages,0),100);
  assert.equal((await sibling.call({action:'remove',id:partial.data.id})).code,200);assert.equal((await first.call()).data.family.books.some(book=>book.id===partial.data.id),false);
 });
+
+test('celebration names require staff or admin; public projection contains only aggregates',async()=>{
+ const pupil=fixture();assert.equal((await pupil.call(null,'celebration',{})).code,401);assert.equal((await pupil.call(null,'celebration')).code,403);assert.equal(pupil.reads(),0);
+ const publicData=await pupil.call(null,'celebration-summary',{});assert.equal(publicData.code,200);assert.deepEqual(Object.keys(publicData.data).sort(),['finished','pages','participants']);
+ const staff=fixture({rosterPerson:{...person,kind:'staff'}});const result=await staff.call(null,'celebration');assert.equal(result.code,200);assert.ok(!JSON.stringify(result.data).includes(email));assert.ok(result.headers['Cache-Control'].includes('private'));
+ assert.equal((await fixture({rosterPerson:{...person,kind:'staff',active:false}}).call(null,'celebration')).code,403);
+ assert.equal((await fixture({admin:true}).call(null,'celebration')).code,200);
+ assert.equal((await fixture({revoked:true}).call(null,'celebration')).code,401);
+});

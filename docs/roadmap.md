@@ -26,3 +26,5 @@ Keep roadmap items outcome-focused and link detailed implementation work from TA
 ## Reading admin — 10 September 2026
 
 Implemented: reading admin reporting, top tens by role, house/form totals and participation, no-pages export, additive roster import, school Microsoft login, private reading storage, and unmatched-login reconciliation. A controlled school pilot is enabled. Outstanding verification: complete a real school login, reject an external/other-tenant account, exercise account switching and a second device, and prove backup/restore before live data is at risk. See reading-admin.md.
+
+Celebration first release: shared totals and staff-only provisional award leaders now implemented. Later: reliable genre metadata, agreed family award names and nominated reading champions; these are not inferred from the present data.

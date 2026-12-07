@@ -3,6 +3,7 @@ import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { createBook, finishBook, updateBook, restoreBooks } from "../src/lhs365/reading.mjs";
+import { buildCelebration } from "../src/lhs365/celebration.mjs";
 import { buildReport, mergeRoster, replaceRoster, validateRoster } from "../src/lhs365/admin.mjs";
 import { CAMPAIGN, emailKey, authorisedIdentity, requireAdmin, requireMember, requireReadingAccess } from "../server/reading-policy.mjs";
 import { fetchVeracrossRoster } from "../server/veracross.mjs";
@@ -32,10 +33,11 @@ export function createHandler(getServices = services) { return async function ha
     const {auth,db,admins,accessMode="staff",veracrossRoster=fetchVeracrossRoster} = getServices();
     const resource = req.query.resource || "me";
     const campaign = db.collection("readingCampaigns").doc(CAMPAIGN);
-    if (req.method === "GET" && resource === "summary") {
+    if (req.method === "GET" && ["summary","celebration-summary"].includes(resource)) {
       const snapshot = await campaign.collection("books").limit(10001).get();
       if (snapshot.size > 10000) fail("The community total is temporarily unavailable.", 409);
-      const {community} = buildReport([],snapshot.docs.map(doc=>doc.data()));
+      const records=snapshot.docs.map(doc=>doc.data());
+      const {community} = resource === "celebration-summary" ? buildCelebration([],records) : buildReport([],records);
       res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
       return res.status(200).json(community);
     }
@@ -58,6 +60,13 @@ export function createHandler(getServices = services) { return async function ha
       const rosterKeys=new Set(roster.people.map(person=>person.id));
       const unmatchedLogins=membersSnapshot.docs.map(doc=>doc.data()).filter(member=>member.email&&!rosterKeys.has(member.key)).map(({email,firstSeenAt,lastSeenAt})=>({email,firstSeenAt,lastSeenAt}));
       return res.status(200).json({people:roster.people,complete:roster.complete,version:roster.version || 0,books:snapshot.docs.map(d => d.data()),unmatchedLogins,updatedAt:new Date().toISOString()});
+    }
+    if (req.method === "GET" && resource === "celebration") {
+      const person=identity.isAdmin ? null : requireMember(identity,roster.people);
+      if(person && person.kind!=="staff")fail("Staff access is required.",403);
+      const snapshot=await campaign.collection("books").limit(10001).get();
+      if(snapshot.size>10000)fail("This report exceeds the pilot limit.",409);
+      return res.status(200).json({...buildCelebration(roster.people,snapshot.docs.map(doc=>doc.data()),roster.complete===true),updatedAt:new Date().toISOString()});
     }
     if (req.method === "GET" && resource === "staff") {
       const person=identity.isAdmin ? null : requireMember(identity,roster.people);

@@ -69,3 +69,7 @@ Emergency stop: set READING_LIVE_ENABLED=false to stop all API access, and deplo
 Use `npm test`, `npm run lint:reading`, and `npm run build` before releasing changes. Whole-repo lint has pre-existing legacy App.jsx failures; there is no TypeScript type-check. Live API development needs a Vercel-compatible server runtime; plain Vite serves only the frontend.
 
 Hosting pins Node 24.x. Set NODE_OPTIONS=--experimental-require-module in Vercel: Firebase Admin 14 uses a dependency that requires ESM from CommonJS. Vercel disables this interop by default; see [Vercel runtime guidance](https://vercel.com/docs/functions/runtimes/node-js/advanced-node-configuration). A hosted disabled-endpoint request must return JSON 503, not FUNCTION_INVOCATION_FAILED.
+
+## Reading celebration
+
+Open #/celebration or Celebrate in navigation. Whole-community totals are public and include family readers. Named provisional leaders are staff/admin only, projected on the server without emails, keys, private books or non-contributors. Awards use active roster members; unmatched readers stay in community totals but not individual awards. Days logged counts distinct dates, not claimed reading streaks. Completion awards require positive contributed pages; zero-contribution finished registrations do not win. House rates include active students/staff and require complete roster; ties compare exact fractions. Genre data, public recognition consent, family award display names and nominations are not introduced.

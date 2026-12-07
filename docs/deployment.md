@@ -88,3 +88,7 @@ Production presentation/error-handling correction: the sign-in screen now maps F
 Read-only live checks confirmed that 365.25thirty.school is in Firebase authorised domains and its sign-in popup reaches Microsoft. John reports failure after choosing his account; the completed school-account exchange remains unverified. The diagnostic update is not proof of a repaired Microsoft connection. Next step: retry with the school account and use the displayed reference to isolate the provider failure.
 
 Validation: 62 tests, full ESLint and production build passed before publication; tests cover useful error guidance, standard provider references and exclusion of private error data.
+
+## 7 December 2026 — Celebration release
+
+Production, read-only feature; no migration or live record changes. Prior source revision 647ba75 is the rollback baseline. New public celebration-summary returns only three numeric aggregates. Named celebration endpoint verifies school authentication and active staff/admin access before reading books; private/no-store responses. Existing authentication is unchanged. Independent access/calculation review found no blocker; 67 unit/API tests, full lint, scoped lint and build pass. Fictional browser checks cover 320/375/768/1440px and automated WCAG AA checks; no real staff sign-in has been exercised for this new page.
